@@ -1,0 +1,124 @@
+# ringside-bid .gitignore
+# started from github's default node template then added our own chaos
+# last touched by me at like 1:47am, probably broke something — Wren
+
+# deps
+node_modules/
+.pnp
+.pnp.js
+.yarn/install-state.gz
+
+# build output
+dist/
+dist-ssr/
+build/
+out/
+.next/
+.nuxt/
+.output/
+
+# env files — DO NOT COMMIT THESE, Luca I'm looking at you
+.env
+.env.local
+.env.*.local
+.env.production
+.env.staging
+.env.auction-prod
+*.env
+
+# secrets we keep almost committing by accident
+config/secrets.yml
+config/keys.json
+credentials/
+# TODO: move the twilio creds out of /config before we onboard new devs (#441)
+
+# logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# runtime
+pids/
+*.pid
+*.seed
+*.pid.lock
+
+# coverage
+coverage/
+*.lcov
+.nyc_output/
+
+# testing
+.jest-cache/
+cypress/screenshots/
+cypress/videos/
+
+# os garbage
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# editor junk
+.vscode/
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+*~
+.history/
+
+# local overrides — these are per-machine, never push
+*.local
+*.local.json
+local.config.js
+
+# uploads / media that got committed by accident (see CR-2291)
+public/uploads/
+storage/tmp/
+tmp/
+temp/
+*.tmp
+
+# database local stuff
+*.sqlite
+*.sqlite3
+db/development.sqlite3
+db/*.db
+# postgres dumps Dmitri keeps putting in /db — stop it
+*.dump
+*.sql.gz
+
+# terraform (for the infra side, see /deploy)
+.terraform/
+*.tfstate
+*.tfstate.backup
+.terraform.lock.hcl
+
+# cache dirs
+.cache/
+.parcel-cache/
+.eslintcache
+.stylelintcache
+
+# typescript
+*.tsbuildinfo
+
+# misc things that burned us before
+.vercel
+.netlify
+*.pem
+*.key
+*.cert
+
+# auction replay recordings (these are huge, store on S3)
+recordings/
+replays/*.bin
